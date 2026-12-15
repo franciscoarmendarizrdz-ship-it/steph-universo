@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f2e">
+<title>Un universo llamado Steph 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@500;600&family=Quicksand:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ===== Paleta: rosa pastel, morado, azul nocturno, blanco ===== */
+:root{--pink:#ffc2e0;--lilac:#c8b3ff;--night:#0b0f2e;--night2:#241a5e;--white:#fff7fb}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(#0b0f2e,#241a5e 62%,#4b2a7a);color:var(--white);font:400 1rem/1.5 Quicksand,system-ui,sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;z-index:0}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:.2em 0;text-align:center}
+h1{font-size:clamp(2.8rem,12vw,5rem);line-height:1.05;background:linear-gradient(90deg,#ffd6ec,#d8c7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.9rem,7vw,2.8rem)}
+p{margin:.4em 0}
+.sub{font-size:1.15rem;opacity:.85;text-align:center}
+.btn{border:0;border-radius:99px;padding:14px 28px;font:600 1rem Quicksand,sans-serif;color:#2a1450;background:linear-gradient(90deg,#ffc2e0,#c8b3ff);box-shadow:0 0 28px #ff9fd066;cursor:pointer;transition:transform .25s}
+.btn:hover{transform:scale(1.05)}
+.btn.ghost{background:#ffffff14;color:#fff;box-shadow:none;border:1px solid #ffffff33}
+.btn:focus-visible,.dot:focus-visible,.pol:focus-visible,.env:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+/* ===== Pantallas y transición cinematográfica ===== */
+.screen{position:fixed;inset:0;z-index:1;overflow-y:auto;display:flex;padding:max(24px,env(safe-area-inset-top)) 20px 96px;opacity:0;visibility:hidden;transform:scale(1.07);filter:blur(10px);transition:opacity .9s,transform .9s,filter .9s,visibility .9s}
+.screen.on{opacity:1;visibility:visible;transform:none;filter:none}
+.w{margin:auto;width:100%;max-width:880px;display:flex;flex-direction:column;align-items:center}
+.bar{position:fixed;left:0;right:0;height:0;background:#000;z-index:60;transition:height .55s ease}
+.bar.t{top:0}.bar.b{bottom:0}
+body.cut .bar{height:13vh}
+nav{position:fixed;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;justify-content:center;gap:10px;transition:opacity .6s}
+nav.hide{opacity:0;pointer-events:none}
+.dot{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:#ffffff44;cursor:pointer;transition:all .3s}
+.dot.on{background:var(--pink);width:30px;border-radius:9px;box-shadow:0 0 12px var(--pink)}
+
+/* ===== Bienvenida ===== */
+.heart{width:120px;height:120px;filter:drop-shadow(0 0 22px #ff8fcf);animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+
+/* ===== Historia ===== */
+.stage{position:relative;width:min(580px,100%);aspect-ratio:3/2;border-radius:22px;overflow:hidden;box-shadow:0 10px 50px #000a,0 0 0 1px #ffffff22;margin:14px 0}
+.sc{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity 1s,transform 1.4s}
+.sc.on{opacity:1;transform:none}
+.sc svg{width:100%;height:100%;display:block}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:5}
+.cap{min-height:3.2em;max-width:34em;text-align:center;font:600 1.5rem/1.25 'Cormorant Garamond',serif}
+.st{animation:tw 3s ease-in-out infinite}.st:nth-child(odd){animation-delay:-1.2s}.st:nth-child(3n){animation-delay:-2.1s}
+@keyframes tw{50%{opacity:.15}}
+.fl{animation:fl 4s ease-in-out infinite;transform-box:fill-box}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.sc.on .walk{animation:walk 2.8s ease-out both;transform-box:fill-box}
+@keyframes walk{from{transform:translateX(130px)}to{transform:none}}
+.road{animation:road 1s linear infinite}
+@keyframes road{to{stroke-dashoffset:-36}}
+.sc.on .car{animation:car 6s ease-in infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes car{from{transform:translateY(0) scale(1)}to{transform:translateY(-92px) scale(.3);opacity:.2}}
+.sc.on .shoot{animation:shoot 3.5s 1s ease-in infinite;transform-box:fill-box}
+.sc.on .stroll{animation:stroll 8s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes stroll{from{transform:translateX(-28px)}to{transform:translateX(28px)}}
+@keyframes shoot{from{transform:translate(0,0);opacity:1}to{transform:translate(-170px,95px);opacity:0}}
+
+/* ===== Recuerdos (scrapbook) ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;width:100%;margin-top:22px}
+.pol{background:#fff7fb;color:#3b2a55;padding:10px 10px 12px;border-radius:5px;transform:rotate(var(--r));box-shadow:0 8px 26px #0007;transition:transform .35s;cursor:pointer;border:0;font:inherit;text-align:left;position:relative}
+.pol:hover{transform:rotate(0) scale(1.06);z-index:2}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:#ffc2e0aa;transform:rotate(-3deg)}
+.ph{aspect-ratio:1;background:linear-gradient(135deg,#ffd6ec,#d8c7ff);display:grid;place-items:center;font-size:.8rem;text-align:center;border-radius:3px;overflow:hidden;color:#7a5cc0;padding:6px}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pol small{font:500 1.25rem Caveat,cursive;display:block;margin-top:6px;line-height:1.1}
+.pol b{font-size:.72rem;color:#a07cd0;font-weight:600}
+#lb{position:fixed;inset:0;z-index:80;background:#000d;display:none;place-items:center;padding:20px}
+#lb.on{display:grid}#lb img{max-width:100%;max-height:86vh;border-radius:8px}
+
+/* ===== Música ===== */
+.songs{width:min(620px,100%);margin-top:16px}
+.song{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px;margin:12px 0;border-radius:20px;background:#ffffff12;border:1px solid #ffffff22;backdrop-filter:blur(8px)}
+.cov{width:72px;height:72px;border-radius:14px;flex:none;background:linear-gradient(135deg,#ff9fd0,#7a5cff);object-fit:cover;display:grid;place-items:center;font-size:1.6rem}
+.info{flex:1;min-width:150px}.info b{font-size:1.1rem}.info i{display:block;font:500 1.2rem Caveat,cursive;color:var(--pink);line-height:1.2}
+.pl{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#ffc2e0,#c8b3ff);cursor:pointer;display:grid;place-items:center;flex:none}
+.emb{width:100%}.emb iframe{width:100%;height:152px;border:0;border-radius:12px}
+
+/* ===== Carta ===== */
+.env{position:relative;width:min(300px,82vw);height:200px;margin:70px auto 20px;cursor:pointer;perspective:800px;transition:opacity .8s}
+.env>*{position:absolute}
+.env .back{inset:0;background:#d9aee6;border-radius:8px}
+.env .pap{left:14px;right:14px;top:10px;bottom:10px;background:#fff;border-radius:4px;transition:transform .9s .55s;z-index:1}
+.env .front{inset:0;background:#f7d5ef;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);z-index:2;border-radius:8px}
+.env .flap{left:0;right:0;top:0;height:56%;background:#ecbde6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.env .seal{left:50%;top:38%;margin-left:-16px;font-size:2rem;z-index:4;transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .pap{transform:translateY(-84px)}
+.env.open .seal{opacity:0}
+.env.gone{opacity:0;pointer-events:none;position:absolute;height:0;overflow:hidden}
+.letter{display:none;width:min(580px,100%);background:#fff9f6;color:#4a3550;border-radius:10px;padding:30px 26px;font:500 1.3rem/1.45 Caveat,cursive;box-shadow:0 14px 50px #000a;margin:10px 0 20px}
+.letter.show{display:block;animation:rise 1.2s both}
+.letter p{margin:.7em 0}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* ===== Final ===== */
+.fin .l{opacity:0}
+.fin.in .l{animation:rise 1.6s forwards;animation-delay:var(--d)}
+.quote{font:600 clamp(1.7rem,6.5vw,2.6rem)/1.2 'Cormorant Garamond',serif;text-align:center;max-width:15em}
+.sign{font:500 2rem Caveat,cursive;color:var(--pink)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="bar t"></div><div class="bar b"></div>
+
+<!-- Personajes reutilizables: misma apariencia en todas las escenas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- OSCAR: piel morena clara, cabello negro ondulado y despeinado, hoodie negro (--top lo cambia a suéter gris) -->
+  <symbol id="oscar" viewBox="0 0 100 170">
+    <path d="M20 170V122Q20 92 50 92Q80 92 80 122V170Z" fill="var(--top,#161616)"/>
+    <path d="M38 94Q50 110 62 94" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+    <rect x="43" y="78" width="14" height="18" fill="#b98156"/>
+    <circle cx="50" cy="58" r="26" fill="#c99467"/>
+    <g fill="#111"><circle cx="29" cy="42" r="9"/><circle cx="43" cy="31" r="11"/><circle cx="60" cy="31" r="11"/><circle cx="74" cy="42" r="9"/><circle cx="25" cy="55" r="6"/><circle cx="76" cy="54" r="6"/><circle cx="51" cy="38" r="9"/></g>
+    <circle cx="41" cy="61" r="2.6" fill="#1a1a1a"/><circle cx="59" cy="61" r="2.6" fill="#1a1a1a"/>
+    <path d="M43 71Q50 77 57 71" fill="none" stroke="#5a3a24" stroke-width="2.4" stroke-linecap="round"/>
+  </symbol>
+  <!-- STEPH: cabello largo café con reflejos amarillos -->
+  <symbol id="steph" viewBox="0 0 100 170">
+    <path d="M18 62Q14 14 50 14Q86 14 82 62L88 142Q50 158 12 142Z" fill="#6b4228"/>
+    <path d="M24 170V124Q24 94 50 94Q76 94 76 124V170Z" fill="#c9a7ff"/>
+    <rect x="43" y="78" width="14" height="18" fill="#e6b995"/>
+    <circle cx="50" cy="58" r="24" fill="#f0c8a4"/>
+    <path d="M26 56Q30 28 50 30Q70 28 74 56Q62 40 50 44Q38 40 26 56Z" fill="#6b4228"/>
+    <path d="M26 60Q17 106 28 140L38 130Q31 96 34 66Z M74 60Q83 106 72 140L62 130Q69 96 66 66Z" fill="#6b4228"/>
+    <g fill="none" stroke="#e9b94d" stroke-width="4" stroke-linecap="round" opacity=".95"><path d="M24 70Q20 104 28 134"/><path d="M76 70Q80 104 72 134"/><path d="M40 34Q50 32 60 36"/><path d="M16 60Q14 90 18 120"/></g>
+    <circle cx="41" cy="60" r="2.5" fill="#2a1a14"/><circle cx="59" cy="60" r="2.5" fill="#2a1a14"/>
+    <circle cx="35" cy="68" r="4" fill="#ff9fb8" opacity=".5"/><circle cx="65" cy="68" r="4" fill="#ff9fb8" opacity=".5"/>
+    <path d="M44 70Q50 75 56 70" fill="none" stroke="#a0505a" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb3da"/><stop offset="1" stop-color="#8f6bff"/></linearGradient>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f2e"/><stop offset="1" stop-color="#4a2a80"/></linearGradient>
+  <path id="hrt" d="M50 88C10 58 6 30 26 20C40 14 50 24 50 32C50 24 60 14 74 20C94 30 90 58 50 88Z"/>
+</defs></svg>
+
+<!-- ============ 1. BIENVENIDA ============ -->
+<section class="screen on" id="s0"><div class="w">
+  <svg class="heart" viewBox="0 0 100 100" aria-hidden="true"><use href="#hrt" fill="url(#hg)"/></svg>
+  <h1>Hola, Steph 💗</h1>
+  <p class="sub">Preparé un pequeño universo para ti.</p>
+  <div class="row"><button class="btn" id="start">Comenzar nuestra historia</button></div>
+</div></section>
+
+<!-- ============ 2. NUESTRA HISTORIA ============ -->
+<section class="screen" id="s1"><div class="w">
+  <h2>Nuestra historia</h2>
+  <div class="stage" id="stage">
+    <!-- Escena 1: Oscar pensando en Steph desde su cuarto -->
+    <div class="sc"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#1b1650"/><rect y="190" width="360" height="50" fill="#2a1f63"/>
+      <rect x="20" y="40" width="70" height="80" rx="4" fill="#0b0f2e" stroke="#c8b3ff" stroke-width="3"/><circle cx="68" cy="62" r="9" fill="#fff7d6"/><path d="M55 40V120M20 80H90" stroke="#c8b3ff" stroke-width="2"/>
+      <rect x="190" y="168" width="150" height="34" rx="8" fill="#3a2a80"/>
+      <g class="fl"><use href="#oscar" x="212" y="72" width="70" height="119"/></g>
+      <circle cx="200" cy="92" r="4" fill="#ffffffaa"/><circle cx="188" cy="78" r="6" fill="#ffffffaa"/>
+      <g class="fl" style="animation-delay:-1s"><ellipse cx="135" cy="62" rx="54" ry="38" fill="#ffffff26" stroke="#ffffff55"/><use href="#steph" x="112" y="30" width="46" height="78" opacity=".85"/><use href="#hrt" transform="translate(152 36) scale(.2)" fill="#ff9fd0"/></g></svg></div>
+    <!-- Escena 2: Steph en Laredo TX, Oscar imaginando estar junto a ella -->
+    <div class="sc"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="url(#sk)"/>
+      <g fill="#2b1f66"><rect x="190" y="120" width="26" height="80"/><rect x="220" y="100" width="30" height="100"/><rect x="254" y="132" width="24" height="68"/><rect x="282" y="110" width="34" height="90"/><rect x="320" y="140" width="30" height="60"/></g>
+      <rect y="198" width="360" height="42" fill="#190f45"/>
+      <use href="#steph" x="200" y="96" width="60" height="102"/>
+      <g class="fl" opacity=".5"><use href="#oscar" x="140" y="96" width="60" height="102"/></g>
+      <text x="200" y="28" fill="#ffc2e0" font-family="Cormorant Garamond,serif" font-size="22">Laredo, Texas</text></svg></div>
+    <!-- Escena 3: la carretera -->
+    <div class="sc"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="url(#sk)"/><rect y="118" width="360" height="122" fill="#1a1250"/>
+      <polygon points="168,118 192,118 350,240 10,240" fill="#2d2660"/>
+      <line class="road" x1="180" y1="118" x2="180" y2="240" stroke="#ffc2e0" stroke-width="4" stroke-dasharray="14 22"/>
+      <text x="14" y="112" fill="#ffc2e0" font-family="Cormorant Garamond,serif" font-size="17">Nuevo Laredo</text><text x="262" y="112" fill="#c8b3ff" font-family="Cormorant Garamond,serif" font-size="17">Laredo, TX</text>
+      <g class="car"><rect x="164" y="196" width="32" height="16" rx="6" fill="#ffc2e0"/><rect x="170" y="190" width="20" height="10" rx="4" fill="#c8b3ff"/><circle cx="170" cy="212" r="4" fill="#111"/><circle cx="190" cy="212" r="4" fill="#111"/></g></svg></div>
+    <!-- Escena 4: Oscar recibe a Steph en Laredo -->
+    <div class="sc"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="url(#sk)"/><rect y="196" width="360" height="44" fill="#190f45"/>
+      <rect x="120" y="30" width="120" height="30" rx="6" fill="#ffffff1c" stroke="#ffc2e0"/><text x="180" y="51" text-anchor="middle" fill="#fff7fb" font-family="Quicksand,sans-serif" font-size="13">Nuevo Laredo ♡ Laredo</text>
+      <use href="#oscar" x="100" y="92" width="62" height="105"/>
+      <g class="walk"><use href="#steph" x="196" y="92" width="62" height="105"/></g></svg></div>
+    <!-- Escena 5: abrazados bajo las estrellas -->
+    <div class="sc" id="hug"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="url(#sk)"/><rect y="204" width="360" height="36" fill="#190f45"/>
+      <use href="#oscar" x="136" y="100" width="64" height="108"/><use href="#steph" x="170" y="102" width="64" height="108"/>
+      <g class="fl"><use href="#hrt" transform="translate(166 56) scale(.28)" fill="url(#hg)"/></g>
+      <g class="shoot"><path d="M300 30L330 22" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g></svg></div>
+    <!-- Escena 6: de la mano por Laredo, TX en 2027 -->
+    <div class="sc"><svg viewBox="0 0 360 240"><rect width="360" height="240" fill="url(#sk)"/>
+      <g fill="#241a5e"><rect x="0" y="130" width="40" height="70"/><rect x="46" y="152" width="34" height="48"/><rect x="274" y="142" width="38" height="58"/><rect x="318" y="118" width="42" height="82"/></g>
+      <rect y="198" width="360" height="42" fill="#190f45"/>
+      <path d="M100 198V122M260 198V122" stroke="#c8b3ff" stroke-width="3"/>
+      <circle cx="100" cy="120" r="18" fill="#ffe9a8" opacity=".25"/><circle cx="260" cy="120" r="18" fill="#ffe9a8" opacity=".25"/><circle cx="100" cy="120" r="6" fill="#ffe9a8"/><circle cx="260" cy="120" r="6" fill="#ffe9a8"/>
+      <rect x="130" y="26" width="100" height="26" rx="6" fill="#ffffff1c" stroke="#ffc2e0"/><text x="180" y="44" text-anchor="middle" fill="#fff7fb" font-family="Quicksand,sans-serif" font-size="13">Laredo, TX 2027</text>
+      <g class="stroll"><use href="#oscar" x="144" y="92" width="62" height="105"/><use href="#steph" x="180" y="92" width="62" height="105"/><circle cx="192" cy="150" r="4.5" fill="#d9a47a"/></g></svg></div>
+  </div>
+  <p class="cap" id="cap"></p>
+  <div class="row"><button class="btn ghost" id="prev">Anterior</button><button class="btn" id="next">Siguiente</button></div>
+</div></section>
+
+<!-- ============ 3. NUESTROS RECUERDOS ============ -->
+<section class="screen" id="s2"><div class="w">
+  <h2>Nuestros recuerdos</h2><p class="sub">Cuatro meses, siete momentos.</p>
+  <div class="grid" id="grid"></div>
+  <div class="row"><button class="btn" data-go="3">Nuestra música</button></div>
+</div></section>
+<div id="lb"><img alt=""></div>
+
+<!-- ============ 4. NUESTRA MÚSICA ============ -->
+<section class="screen" id="s3"><div class="w">
+  <h2>Nuestra música</h2><p class="sub">Canciones que me recuerdan a ti.</p>
+  <div class="songs" id="songs"></div>
+  <div class="row"><button class="btn" data-go="4">Una carta para ti</button></div>
+</div></section>
+
+<!-- ============ 5. UNA CARTA PARA STEPH ============ -->
+<section class="screen" id="s4"><div class="w">
+  <h2>Una carta para Steph</h2>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir la carta"><div class="back"></div><div class="pap"></div><div class="front"></div><div class="flap"></div><span class="seal">💗</span></div>
+  <p class="sub" id="hint">Toca el sobre para abrirlo.</p>
+  <div class="letter" id="letter"></div>
+  <div class="row"><button class="btn" data-go="5">El final</button></div>
+</div></section>
+
+<!-- ============ 6. EL FINAL ============ -->
+<section class="screen" id="s5"><div class="w fin" id="fin">
+  <div class="stage l" id="finStage" style="--d:0s"></div>
+  <p class="quote l" id="quote" style="--d:1.2s"></p>
+  <p class="sign l" id="sign" style="--d:2.6s"></p>
+  <div class="row l" style="--d:3.6s"><button class="btn ghost" data-go="0">Volver al inicio</button></div>
+</div></section>
+
+<nav id="nav" class="hide" aria-label="Secciones"></nav>
+
+<script>
+/* =====================================================================
+   CONFIG — AQUÍ PERSONALIZAS TODO (fotos, música, videos, carta, final)
+   ===================================================================== */
+const CONFIG = {
+  // ESCENAS: texto de cada escena (puedes cambiarlo)
+  captions: [
+    "Desde Nuevo Laredo, mi mente siempre termina en ti.",
+    "Tú en Laredo, Texas. Yo, imaginando que estaba a tu lado.",
+    "Una frontera entre los dos, pero todos los días te siento conmigo.",
+    "Por fin, juntos.",
+    "Y bajo un cielo lleno de estrellas, todo quedó en silencio.",
+    "Y en 2027, de la mano, paseando por Laredo, Texas."
+  ],
+  // VIDEOS con IA (uno por escena). Ejemplo: "assets/videos/escena1.mp4". Vacío = se ve la animación.
+  videos: ["", "", "", "", "", ""],
+
+  // FOTOS: src = ruta de la imagen, ej. "assets/fotos/foto1.jpg". Vacío = marco con espacio libre.
+  photos: [
+    { src: "assets/fotos/foto1.jpg", date: "24 de agosto", caption: "" },
+    { src: "assets/fotos/foto2.jpg", date: "28 de agosto", caption: "" },
+    { src: "assets/fotos/foto3.jpg", date: "12 de septiembre", caption: "La primera vez que te dibujé" },
+    { src: "assets/fotos/foto4.jpg", date: "21 de septiembre", caption: "Para mí nada es imposible si es para verte feliz" },
+    { src: "assets/fotos/foto5.jpg", date: "", caption: "Siempre que veo algo de esta película, pienso en ti" },
+    { src: "assets/fotos/foto6.jpg", date: "30 de septiembre", caption: "Nuestra acta" },
+    { src: "assets/fotos/foto7.jpg", date: "", caption: "Tus ojos hermosos" }
+  ],
+
+  // MÚSICA: usa enlaces/reproductores OFICIALES.
+  //  embed = URL de incrustación de Spotify o YouTube (ver instrucciones)
+  //  audio = archivo propio que tengas autorizado, ej. "assets/musica/cancion.mp3" (opcional)
+  songs: [
+    {"title": "Eres", "artist": "Café Tacvba", "cover": "", "dedication": "Cada vez que escucho esta canción pienso en ti, porque resume exactamente lo que significas en mi vida. Eres lo que más quiero y mi lugar favorito.", "embed": "https://open.spotify.com/embed/track/6kdCN6gTWLcLxmLXoUcwuI", "audio": ""},
+    {"title": "Siempre Siempre", "artist": "Eslabon Armado", "cover": "", "dedication": "Escucharte y verte sonreír a solas es todo lo que necesito para que mi día esté completo. Ojalá todas nuestras noches se sientan así, como si la luna y las estrellas estuvieran ahí solo para nosotros.", "embed": "https://open.spotify.com/embed/track/59xUvgpZ3C4bSLJjwFFC1e", "audio": ""},
+    {"title": "Dos Ventanas", "artist": "Saviel", "cover": "assets/portadas/dos-ventanas.jpg", "dedication": "Esta es la canción que habla de cómo te veo.", "embed": "", "audio": "assets/musica/dos-ventanas.mp3"},
+    {"title": "Me gustas tú", "artist": "Saviel", "cover": "", "dedication": "Simplemente me gustas tú 💗", "embed": "", "audio": "assets/musica/me-gustas-tu.mp3"}
+  ],
+
+  // CARTA: cada texto es un párrafo. Edítala libremente (borrador de ejemplo).
+  letter: [
+    "Para Steph ❤️",
+    "Mi amor:",
+    "No sé cómo explicarte todo lo que provocas en mí, pero quiero que sepas que me encantas de una manera que va mucho más allá de las palabras. Me apasiona tu sonrisa, tu mirada, tu forma de ser y hasta esos pequeños detalles que quizá tú ni siquiera notas.",
+    "Tengo unas ganas inmensas de abrazarte, besarte, acercarte a mí y olvidarme del mundo por un instante. Quiero seguir descubriéndote, hacerte feliz, cuidarte y construir contigo momentos que algún día recordemos con una sonrisa.",
+    "No quiero que seas solamente alguien a quien amo; quiero ser alguien con quien puedas soñar, crecer y sentirte profundamente querida.",
+    "Te quiero y te elijo con todas las ganas de mi corazón.",
+    "Siempre tuyo,",
+    "Oscar ❤️"
+  ],
+
+  // FINAL
+  finalMessage: "“Si pudiera elegir nuevamente, volvería a encontrarte.”",
+  signature: "Oscar ❤️"
+};
+
+/* ===================== Código (no necesitas tocarlo) ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const screens = [...document.querySelectorAll('.screen')];
+const NAMES = ['Bienvenida', 'Historia', 'Recuerdos', 'Música', 'Carta', 'Final'];
+let cur = 0, busy = false;
+
+/* --- Cielo: estrellas y partículas --- */
+const cv = $('#sky'), cx = cv.getContext('2d'); let stars = [];
+function sizeSky() {
+  cv.width = innerWidth; cv.height = innerHeight;
+  stars = Array.from({ length: Math.min(170, innerWidth / 4) }, () => ({
+    x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.4 + .3,
+    p: Math.random() * 6, s: .4 + Math.random() * 1.2, pink: Math.random() < .25
+  }));
+}
+function drawSky(t) {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  for (const s of stars) {
+    s.y -= .06 * s.s; if (s.y < -3) s.y = cv.height + 3;
+    cx.globalAlpha = .45 + .55 * Math.sin(t / 700 * s.s + s.p);
+    cx.fillStyle = s.pink ? '#ffc2e0' : '#ffffff';
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill();
+  }
+  requestAnimationFrame(drawSky);
+}
+sizeSky(); addEventListener('resize', sizeSky); requestAnimationFrame(drawSky);
+
+/* --- Estrellas dentro de las escenas --- */
+document.querySelectorAll('.sc svg').forEach(svg => {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', Math.random() * 360); c.setAttribute('cy', Math.random() * 130);
+    c.setAttribute('r', (Math.random() * 1.3 + .5).toFixed(1)); c.setAttribute('fill', '#fff'); c.setAttribute('class', 'st');
+    g.appendChild(c);
+  }
+  svg.insertBefore(g, svg.children[1]);
+});
+
+/* --- Navegación con transición cinematográfica --- */
+const nav = $('#nav');
+NAMES.forEach((n, i) => {
+  const b = document.createElement('button');
+  b.className = 'dot'; b.setAttribute('aria-label', n); b.onclick = () => go(i); nav.appendChild(b);
+});
+function paintNav() {
+  [...nav.children].forEach((d, i) => d.classList.toggle('on', i === cur));
+  nav.classList.toggle('hide', cur === 0);
+}
+function go(n) {
+  if (busy || n === cur || n < 0 || n > 5) return;
+  busy = true; document.body.classList.add('cut');
+  setTimeout(() => {
+    screens[cur].classList.remove('on'); cur = n;
+    screens[n].classList.add('on'); screens[n].scrollTop = 0; paintNav(); onEnter(n);
+  }, 550);
+  setTimeout(() => { document.body.classList.remove('cut'); busy = false; }, 1350);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(+b.dataset.go));
+$('#start').onclick = () => go(1);
+function onEnter(n) {
+  if (n === 1) showScene(0);
+  if (n === 5) {
+    const f = $('#fin'); f.classList.remove('in'); void f.offsetWidth; f.classList.add('in');
+  }
+}
+
+/* --- Historia: escenas con espacio para videos --- */
+const scenes = [...document.querySelectorAll('#stage .sc')]; let si = 0;
+function showScene(i) {
+  si = i;
+  scenes.forEach((s, k) => s.classList.toggle('on', k === i));
+  $('#cap').textContent = CONFIG.captions[i] || '';
+  const old = $('#stage video'); if (old) old.remove();
+  if (CONFIG.videos[i]) {
+    const v = document.createElement('video');
+    Object.assign(v, { src: CONFIG.videos[i], controls: true, playsInline: true, preload: 'metadata' });
+    $('#stage').appendChild(v);
+  }
+  $('#prev').style.visibility = i === 0 ? 'hidden' : 'visible';
+  $('#next').textContent = i === scenes.length - 1 ? 'Ver recuerdos' : 'Siguiente';
+}
+$('#prev').onclick = () => si > 0 && showScene(si - 1);
+$('#next').onclick = () => si < scenes.length - 1 ? showScene(si + 1) : go(2);
+
+/* --- Recuerdos --- */
+const lb = $('#lb');
+CONFIG.photos.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.className = 'pol'; b.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1 + (i * 1.3) % 3)).toFixed(1) + 'deg');
+  const ph = document.createElement('div'); ph.className = 'ph';
+  if (p.src) { const im = document.createElement('img'); im.src = p.src; im.alt = p.caption; im.loading = 'lazy'; ph.appendChild(im); }
+  else ph.textContent = 'Tu foto aquí';
+  const d = document.createElement('b'); d.textContent = p.date;
+  const c = document.createElement('small'); c.textContent = p.caption;
+  b.append(ph, d, c);
+  b.onclick = () => { if (p.src) { $('img', lb).src = p.src; lb.classList.add('on'); } };
+  $('#grid').appendChild(b);
+});
+lb.onclick = () => lb.classList.remove('on');
+
+/* --- Música: solo suena cuando la persona pulsa play --- */
+const PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#2a1450"><path d="M7 4l13 8-13 8z"/></svg>';
+const PAUSE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#2a1450"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const stoppers = [];
+CONFIG.songs.forEach(s => {
+  const el = document.createElement('div'); el.className = 'song';
+  let cover;
+  if (s.cover) { cover = document.createElement('img'); cover.src = s.cover; cover.alt = ''; } else { cover = document.createElement('div'); cover.textContent = '♪'; }
+  cover.className = 'cov';
+  const info = document.createElement('div'); info.className = 'info';
+  const t = document.createElement('b'); t.textContent = s.title;
+  const a = document.createElement('div'); a.textContent = s.artist; a.style.opacity = '.7';
+  const d = document.createElement('i'); d.textContent = s.dedication;
+  info.append(t, a, d);
+  const pl = document.createElement('button'); pl.className = 'pl'; pl.innerHTML = PLAY; pl.setAttribute('aria-label', 'Reproducir ' + s.title);
+  const emb = document.createElement('div'); emb.className = 'emb';
+  let audio = null;
+  const stop = () => { if (audio) audio.pause(); emb.innerHTML = ''; pl.innerHTML = PLAY; };
+  stoppers.push(stop);
+  pl.onclick = () => {
+    if ((audio && !audio.paused) || emb.firstChild) { stop(); return; }
+    stoppers.forEach(f => f !== stop && f());   // solo una canción a la vez
+    if (s.audio) {
+      if (!audio) { audio = new Audio(s.audio); audio.onended = () => pl.innerHTML = PLAY; }
+      audio.play().catch(() => {}); pl.innerHTML = PAUSE;
+    } else if (s.embed) {
+      const f = document.createElement('iframe'); f.src = s.embed; f.allow = 'autoplay; encrypted-media; clipboard-write'; f.title = s.title;
+      emb.appendChild(f); pl.innerHTML = PAUSE;
+    } else {
+      d.textContent = 'Agrega el enlace en CONFIG → songs → embed.';
+    }
+  };
+  el.append(cover, info, pl, emb); $('#songs').appendChild(el);
+});
+
+/* --- Carta con sobre --- */
+const env = $('#env');
+CONFIG.letter.forEach(t => { const p = document.createElement('p'); p.textContent = t; $('#letter').appendChild(p); });
+function openEnv() {
+  if (env.classList.contains('open')) return;
+  env.classList.add('open'); $('#hint').style.display = 'none';
+  setTimeout(() => env.classList.add('gone'), 1900);
+  setTimeout(() => $('#letter').classList.add('show'), 2200);
+}
+env.onclick = openEnv;
+env.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnv(); } };
+
+/* --- Final --- */
+$('#finStage').innerHTML = $('#hug').innerHTML.replace('class="shoot"', 'class="shoot"');
+$('#finStage').firstElementChild && ($('#finStage').innerHTML = '<div class="sc on" style="transform:none">' + $('#hug').innerHTML + '</div>');
+$('#quote').textContent = CONFIG.finalMessage;
+$('#sign').textContent = CONFIG.signature;
+showScene(0); paintNav();
+</script>
+</body>
+</html>
